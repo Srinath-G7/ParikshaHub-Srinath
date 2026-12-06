@@ -1,0 +1,15 @@
+{
+  "name": "@pariksha/notify-sim",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@pariksha/shared": "1.0.0",
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.21"
+  }
+}

@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: ParikshaHub API
+  version: 1.0.0
+  description: Gateway routes. Replace /api/exam, /api/evaluation and /api/results with the service root when calling a service directly.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/auth/register:
+    post:
+      summary: Register a candidate
+  /api/auth/login:
+    post:
+      summary: Login and receive a JWT
+  /api/auth/me:
+    get:
+      summary: Current user
+  /api/applications:
+    post:
+      summary: Submit one application with three district preferences
+  /api/applications/mine:
+    get:
+      summary: Applications for the signed-in candidate
+  /api/applications/{id}:
+    get:
+      summary: Application and payment
+  /api/applications/{id}/pay:
+    post:
+      summary: Start or reconcile the single fee charge
+  /api/payments/{id}/reconcile:
+    post:
+      summary: Ask the gateway ledger without creating a new charge
+  /api/exam/allocation/runs:
+    post:
+      summary: Queue an eligible or snapshot allocation
+  /api/exam/allocation/runs/{id}:
+    get:
+      summary: Allocation status, assignments and checksum
+  /api/exam/allocations/mine:
+    get:
+      summary: Signed-in candidate seat
+  /api/exam/admit-cards/mine:
+    get:
+      summary: Signed-in candidate admit cards
+  /api/exam/admit-cards/{id}/download:
+    get:
+      summary: Download the PDF for an owned card
+  /api/exam/verify/{token}:
+    get:
+      summary: Public card check without the candidate name
+  /api/exam/admit-cards/progress:
+    get:
+      summary: Card and crash counts for a board admin
+  /api/evaluation/uploads:
+    post:
+      summary: Open or resume a batch upload
+  /api/evaluation/uploads/{id}:
+    get:
+      summary: Completed and missing chunk numbers
+  /api/evaluation/uploads/{id}/parts/{part}:
+    put:
+      summary: Store one chunk
+  /api/evaluation/uploads/{id}/complete:
+    post:
+      summary: Verify the checksum and accept, duplicate or conflict the sheet
+  /api/evaluation/answer-keys/generate:
+    post:
+      summary: Create a provisional 150-question key
+  /api/evaluation/answer-keys/{id}/revise:
+    post:
+      summary: Append a new key version
+  /api/evaluation/answer-keys/{id}/finalize:
+    post:
+      summary: Mark a key version final
+  /api/evaluation/publish:
+    post:
+      summary: Score the selected shifts and emit an immutable result snapshot
+  /api/results/mine:
+    get:
+      summary: Published results for the signed-in candidate
+  /api/results/revisions:
+    get:
+      summary: Revision list for admin and department roles

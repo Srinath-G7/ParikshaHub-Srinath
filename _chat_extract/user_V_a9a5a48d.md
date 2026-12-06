@@ -1,0 +1,1 @@
+tell me each step on how to implement from start till the end as i am a beginner

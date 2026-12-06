@@ -1,0 +1,29 @@
+{
+  "name": "parikshahub",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Fault-tolerant examination platform for the Algohire take-home assessment",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "services/*",
+    "workers/*",
+    "simulators/*",
+    "scenarios"
+  ],
+  "scripts": {
+    "build": "npm run build -w @pariksha/shared && npm run build -w @pariksha/events && npm run build -w @pariksha/gateway && npm run build -w @pariksha/application && npm run build -w @pariksha/examination && npm run build -w @pariksha/evaluation && npm run build -w @pariksha/results && npm run build -w @pariksha/allocation-worker && npm run build -w @pariksha/admit-card-worker && npm run build -w @pariksha/scoring-worker && npm run build -w @pariksha/notification-worker && npm run build -w @pariksha/payment-sim && npm run build -w @pariksha/notify-sim && npm run build -w @pariksha/web && npm run build -w @pariksha/scenarios",
+    "test": "vitest run",
+    "scenario": "tsx scenarios/src/index.ts",
+    "dev": "tsx scripts/dev.ts",
+    "typecheck": "npm run build -w @pariksha/shared && tsc -p packages/shared --noEmit && tsc -p packages/events --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "fast-check": "3.23.1",
+    "embedded-postgres": "19.0.0-beta.20",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "vitest": "2.1.8"
+  }
+}

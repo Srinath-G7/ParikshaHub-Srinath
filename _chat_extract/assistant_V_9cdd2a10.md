@@ -1,0 +1,1 @@
+I’ll prepare a repository-ready documentation package, prioritize the minimum qualifying scenarios, and include implementation instructions, testing plans, deployment guidance, and a three-minute walkthrough script. I’ll distinguish proposed functionality from anything actually tested.

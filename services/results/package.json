@@ -1,0 +1,20 @@
+{
+  "name": "@pariksha/results",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@pariksha/shared": "1.0.0",
+    "@pariksha/events": "1.0.0",
+    "express": "4.21.2",
+    "drizzle-orm": "0.38.2",
+    "pg": "8.13.1",
+    "ioredis": "5.4.2"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.21",
+    "@types/pg": "8.11.10"
+  }
+}

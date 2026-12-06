@@ -1,0 +1,10 @@
+CREATE USER application WITH PASSWORD 'application';
+CREATE DATABASE application OWNER application;
+CREATE USER examination WITH PASSWORD 'examination';
+CREATE DATABASE examination OWNER examination;
+CREATE USER evaluation WITH PASSWORD 'evaluation';
+CREATE DATABASE evaluation OWNER evaluation;
+CREATE USER results WITH PASSWORD 'results';
+CREATE DATABASE results OWNER results;
+CREATE USER paymentsim WITH PASSWORD 'paymentsim';
+CREATE DATABASE paymentsim OWNER paymentsim;
